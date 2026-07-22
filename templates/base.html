@@ -12,6 +12,8 @@
             var saved = localStorage.getItem('theme');
             if (saved) document.documentElement.setAttribute('data-theme', saved);
         })();
+        // Очередь для Vercel Analytics — события можно слать до загрузки самого скрипта.
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
 </head>
 <body>
@@ -48,6 +50,7 @@
     </footer>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

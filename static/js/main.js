@@ -13,6 +13,14 @@
             var next = currentTheme() === 'dark' ? 'light' : 'dark';
             root.setAttribute('data-theme', next);
             localStorage.setItem('theme', next);
+            if (window.va) window.va('event', { name: 'theme_toggle', data: { theme: next } });
+        });
+    }
+
+    var langLink = document.querySelector('.btn-lang');
+    if (langLink) {
+        langLink.addEventListener('click', function () {
+            if (window.va) window.va('event', { name: 'language_switch' });
         });
     }
 })();
