@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ t.const_title }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ t.const_title }}</h1>
+
+<form class="search-bar" method="get" action="{{ url_for('constitution_page') }}">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <input type="search" name="q" value="{{ query }}"
+           placeholder="{{ t.const_search_placeholder }}" autocomplete="off">
+    <button type="submit" class="btn btn-primary">🔍</button>
+</form>
+
+{% if sections %}
+    {% if not query %}
+    <nav class="toc">
+        <h2>{{ t.const_contents }}</h2>
+        <ul>
+        {% for section in sections %}
+            <li><a href="#{{ section.id }}">{{ section.title[lang] }}</a></li>
+        {% endfor %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% for section in sections %}
+    <section class="const-section" id="{{ section.id }}">
+        <h2 class="section-title">{{ section.title[lang] }}</h2>
+        {% for art in section.articles %}
+        <article class="article-card">
+            <div class="article-head">
+                <h3>{{ t.const_article }} {{ art.number }}</h3>
+                {% if art.new %}
+                <span class="badge badge-new">{{ t.const_new }}</span>
+                {% endif %}
+            </div>
+            <p class="article-text">{{ art.text[lang] }}</p>
+            {% if art.explanation %}
+            <div class="article-note note-explanation">
+                <span class="note-label">{{ t.const_explanation }}</span>
+                <p>{{ art.explanation[lang] }}</p>
+            </div>
+            {% endif %}
+            {% if art.example %}
+            <div class="article-note note-example">
+                <span class="note-label">{{ t.const_example }}</span>
+                <p>{{ art.example[lang] }}</p>
+            </div>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </section>
+    {% endfor %}
+{% else %}
+    <p class="empty-state">{{ t.const_no_results }}</p>
+{% endif %}
+{% endblock %}

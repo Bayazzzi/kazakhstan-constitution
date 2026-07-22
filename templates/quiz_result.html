@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ t.quiz_result_title }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ t.quiz_result_title }}</h1>
+
+{% set ratio = score / total %}
+<div class="score-box {% if ratio >= 0.8 %}score-great{% elif ratio >= 0.5 %}score-good{% else %}score-low{% endif %}">
+    <div class="score-value">{{ score }} <span>{{ t.quiz_of }} {{ total }}</span></div>
+    <p class="score-msg">
+        {% if ratio >= 0.8 %}{{ t.quiz_result_great }}
+        {% elif ratio >= 0.5 %}{{ t.quiz_result_good }}
+        {% else %}{{ t.quiz_result_low }}{% endif %}
+    </p>
+</div>
+
+<div class="results-list">
+    {% for r in results %}
+    <div class="result-item {% if r.is_correct %}is-correct{% else %}is-wrong{% endif %}">
+        <p class="result-q"><span class="result-icon">{{ '✓' if r.is_correct else '✗' }}</span> {{ r.question }}</p>
+        <p class="result-line"><span class="result-label">{{ t.quiz_your_answer }}:</span>
+            {{ r.given if r.given else t.quiz_no_answer }}</p>
+        {% if not r.is_correct %}
+        <p class="result-line"><span class="result-label">{{ t.quiz_correct_answer }}:</span> {{ r.correct }}</p>
+        {% endif %}
+        <p class="result-expl">{{ r.explanation }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('quiz_page', lang=lang) }}">{{ t.quiz_retry }}</a>
+    <a class="btn btn-ghost" href="{{ url_for('home', lang=lang) }}">{{ t.nav_home }}</a>
+</div>
+{% endblock %}

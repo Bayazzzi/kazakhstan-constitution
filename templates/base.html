@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ t.site_name }}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        // Применяем сохранённую тему до отрисовки, чтобы не было мигания.
+        (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{{ url_for('home', lang=lang) }}">
+                <span class="brand-mark">⚖️</span>
+                <span class="brand-name">{{ t.site_name }}</span>
+            </a>
+            <nav class="main-nav">
+                <a href="{{ url_for('home', lang=lang) }}">{{ t.nav_home }}</a>
+                <a href="{{ url_for('constitution_page', lang=lang) }}">{{ t.nav_constitution }}</a>
+                <a href="{{ url_for('quiz_page', lang=lang) }}">{{ t.nav_quiz }}</a>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon" title="{{ t.theme_toggle }}" aria-label="{{ t.theme_toggle }}">🌓</button>
+                <a class="btn-lang" href="{{ switch_lang_url() }}">{{ t.lang_switch }}</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>{{ t.footer_disclaimer }}
+                <a href="{{ meta.official_url }}" target="_blank" rel="noopener">adilet.zan.kz</a>.
+            </p>
+            <p class="muted">© {{ t.site_name }}</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ t.quiz_title }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ t.quiz_title }}</h1>
+<p class="lead">{{ t.quiz_intro }}</p>
+
+<form class="quiz-form" method="POST" action="{{ url_for('quiz_page', lang=lang) }}">
+    {% for q in questions %}
+    {% set qi = loop.index0 %}
+    <fieldset class="quiz-question">
+        <legend><span class="q-num">{{ loop.index }}</span> {{ q.question }}</legend>
+        {% for option in q.options %}
+        <label class="option">
+            <input type="radio" name="q{{ qi }}" value="{{ option }}">
+            <span>{{ option }}</span>
+        </label>
+        {% endfor %}
+    </fieldset>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary btn-lg">{{ t.quiz_submit }}</button>
+</form>
+{% endblock %}
