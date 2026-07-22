@@ -130,6 +130,46 @@ a:hover { text-decoration: underline; }
 .hero h1 { font-size: 2.4rem; margin: 0 0 16px; letter-spacing: -0.5px; }
 .hero-text { max-width: 620px; margin: 0 auto 28px; color: var(--text-muted); font-size: 1.1rem; }
 .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero-secondary-link { margin-top: 16px; }
+.hero-secondary-link a { font-weight: 600; }
+
+/* Disclaimer banner */
+.disclaimer-banner {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 0 0 30px;
+}
+.disclaimer-icon { font-size: 1.3rem; line-height: 1; flex: 0 0 auto; }
+.disclaimer-banner strong { display: block; margin-bottom: 4px; }
+.disclaimer-banner p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+/* Changes page */
+.changes-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.change-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+}
+.change-topic { margin: 0 0 14px; color: var(--primary); font-size: 1.15rem; }
+.change-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.change-col p { margin: 4px 0 0; }
+.change-before { border-left: 3px solid var(--border); padding-left: 14px; }
+.change-after { border-left: 3px solid var(--accent); padding-left: 14px; }
+.change-articles { margin: 14px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+@media (max-width: 600px) {
+    .change-grid { grid-template-columns: 1fr; }
+}
 
 /* Features */
 .features {

@@ -9,7 +9,18 @@
         <a class="btn btn-primary" href="{{ url_for('constitution_page', lang=lang) }}">{{ t.home_cta_read }}</a>
         <a class="btn btn-ghost" href="{{ url_for('quiz_page', lang=lang) }}">{{ t.home_cta_quiz }}</a>
     </div>
+    <p class="hero-secondary-link"><a href="{{ url_for('changes_page', lang=lang) }}">{{ t.changes_cta }} →</a></p>
 </section>
+
+<div class="disclaimer-banner">
+    <span class="disclaimer-icon">ℹ️</span>
+    <div>
+        <strong>{{ t.home_disclaimer_title }}</strong>
+        <p>{{ t.home_disclaimer_text }}
+            <a href="{{ meta.official_url }}" target="_blank" rel="noopener">adilet.zan.kz</a>.
+        </p>
+    </div>
+</div>
 
 <section class="features">
     <div class="card">

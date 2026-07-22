@@ -25,6 +25,7 @@ def load_json(name):
 CONSTITUTION = load_json("constitution.json")
 QUIZ = load_json("quiz.json")
 UI = load_json("ui.json")
+CHANGES = load_json("changes.json")
 
 
 def current_lang():
@@ -81,6 +82,11 @@ def constitution_page():
             sections.append({"id": section["id"], "title": section["title"], "articles": articles})
 
     return render_template("constitution.html", sections=sections, query=query)
+
+
+@app.route("/changes")
+def changes_page():
+    return render_template("changes.html", items=CHANGES["items"])
 
 
 @app.route("/quiz", methods=["GET", "POST"])

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t.changes_title }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ t.changes_title }}</h1>
+<p class="lead">{{ t.changes_intro }}</p>
+
+<div class="changes-list">
+    {% for item in items %}
+    <article class="change-card">
+        <h3 class="change-topic">{{ item.topic[lang] }}</h3>
+        <div class="change-grid">
+            <div class="change-col change-before">
+                <span class="note-label">{{ t.changes_before }}</span>
+                <p>{{ item.before[lang] }}</p>
+            </div>
+            <div class="change-col change-after">
+                <span class="note-label">{{ t.changes_after }}</span>
+                <p>{{ item.after[lang] }}</p>
+            </div>
+        </div>
+        <p class="change-articles">{{ t.changes_articles }}: {{ item.articles }}</p>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}
